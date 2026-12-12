@@ -54,6 +54,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
@@ -227,13 +228,21 @@ private fun DrawScope.drawGame(engine: GameEngine, emojiPaint: Paint, textPaint:
                 radius = f.radius * 0.95f,
                 center = Offset(f.x, f.y)
             )
-            drawIntoCanvas { canvas ->
-                val nc = canvas.nativeCanvas
-                emojiPaint.textSize = f.radius * 1.35f
-                nc.save()
-                nc.rotate(f.rotation, f.x, f.y)
-                nc.drawText(f.emoji, f.x, f.y + emojiPaint.textSize * 0.35f, emojiPaint)
-                nc.restore()
+            val emoji = f.food.emoji
+            val custom = f.food.custom
+            if (emoji != null) {
+                drawIntoCanvas { canvas ->
+                    val nc = canvas.nativeCanvas
+                    emojiPaint.textSize = f.radius * 1.35f
+                    nc.save()
+                    nc.rotate(f.rotation, f.x, f.y)
+                    nc.drawText(emoji, f.x, f.y + emojiPaint.textSize * 0.35f, emojiPaint)
+                    nc.restore()
+                }
+            } else if (custom != null) {
+                rotate(degrees = f.rotation, pivot = Offset(f.x, f.y)) {
+                    drawCustomFood(custom, Offset(f.x, f.y), f.radius * 0.85f)
+                }
             }
         }
 
