@@ -15,7 +15,7 @@ import kotlin.random.Random
 enum class GameEvent { CORRECT, WRONG, COMBO_LOST, TARGET_CHANGED }
 
 class FallingFood(
-    val emoji: String,
+    val food: Food,
     val group: FoodGroup,
     var x: Float,
     var y: Float,
@@ -235,7 +235,7 @@ class GameEngine(
                 lives = 0
                 isOver = true
                 bannerVisible = false
-                gameOverReason = "Došly ti všechny životy. Poslední chyba: ${f.emoji} patří do skupiny " +
+                gameOverReason = "Došly ti všechny životy. Poslední chyba: ${f.food.name} patří do skupiny " +
                     "${f.group.label}, ale chytat se mělo: ${expected.label}."
             }
         }
@@ -279,7 +279,7 @@ class GameEngine(
         val speed = height * difficulty.fallSpeed * (0.85f + random.nextFloat() * 0.35f)
         foods.add(
             FallingFood(
-                emoji = group.foods.random(random),
+                food = group.foods.random(random),
                 group = group,
                 x = x,
                 y = -r,
