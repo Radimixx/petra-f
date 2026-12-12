@@ -2,6 +2,16 @@ package cz.petraf.game
 
 import androidx.compose.ui.graphics.Color
 
+/** Jídla nakreslená vlastní grafikou (pro ně emoji neexistuje nebo se na starších telefonech nezobrazí). */
+enum class CustomIcon { RIZEK, BUCEK, KLOBASA, KNEDLIKY, DORT, CIBULE, HRASEK }
+
+/** Jedno jídlo: buď emoji, nebo vlastní obrázek. */
+data class Food(
+    val name: String,
+    val emoji: String? = null,
+    val custom: CustomIcon? = null
+)
+
 /**
  * Skupiny jídla. Emoji jsou vybraná tak, aby se zobrazila i na Androidu 8 (Emoji 5.0).
  */
@@ -9,27 +19,53 @@ enum class FoodGroup(
     val label: String,
     val color: Color,
     val icon: String,
-    val foods: List<String>
+    val foods: List<Food>
 ) {
+    MASO(
+        "Maso", Color(0xFFB71C1C), "🍗",
+        listOf(
+            Food("řízek", custom = CustomIcon.RIZEK),
+            Food("kuře", emoji = "🍗"),
+            Food("bůček", custom = CustomIcon.BUCEK),
+            Food("vinná klobása", custom = CustomIcon.KLOBASA)
+        )
+    ),
+    PRILOHY(
+        "Přílohy", Color(0xFFEF8F00), "🍝",
+        listOf(
+            Food("brambory", emoji = "🥔"),
+            Food("špagety", emoji = "🍝"),
+            Food("knedlíky", custom = CustomIcon.KNEDLIKY),
+            Food("pizza", emoji = "🍕")
+        )
+    ),
+    SLADKOSTI(
+        "Sladkosti", Color(0xFFD81B60), "🍫",
+        listOf(
+            Food("čokoládový dort", custom = CustomIcon.DORT),
+            Food("zmrzlina", emoji = "🍦"),
+            Food("čokoláda", emoji = "🍫"),
+            Food("sušenka", emoji = "🍪"),
+            Food("bonbóny", emoji = "🍬")
+        )
+    ),
     OVOCE(
-        "Ovoce", Color(0xFFE53935), "🍎",
-        listOf("🍎", "🍌", "🍇", "🍓", "🍊", "🍐", "🍒", "🍉", "🍍", "🍑", "🥝")
+        "Ovoce", Color(0xFF7B1FA2), "🍎",
+        listOf(
+            Food("meloun", emoji = "🍉"),
+            Food("hruška", emoji = "🍐"),
+            Food("jablko", emoji = "🍎"),
+            Food("hroznové víno", emoji = "🍇"),
+            Food("banán", emoji = "🍌")
+        )
     ),
     ZELENINA(
         "Zelenina", Color(0xFF2E7D32), "🥕",
-        listOf("🥕", "🥦", "🥒", "🍅", "🌽", "🥔", "🍆")
-    ),
-    SLADKOSTI(
-        "Sladkosti", Color(0xFFD81B60), "🍩",
-        listOf("🍰", "🍩", "🍪", "🍫", "🍬", "🍭", "🍦", "🎂", "🍮")
-    ),
-    PECIVO(
-        "Pečivo", Color(0xFFEF8F00), "🥐",
-        listOf("🥐", "🥖", "🍞", "🥨", "🥞")
-    ),
-    BILKOVINY(
-        "Bílkoviny", Color(0xFF1565C0), "🍗",
-        listOf("🥚", "🍗", "🥩", "🐟", "🧀", "🥛", "🍖", "🦐")
+        listOf(
+            Food("mrkev", emoji = "🥕"),
+            Food("cibule", custom = CustomIcon.CIBULE),
+            Food("hrášek", custom = CustomIcon.HRASEK)
+        )
     );
 
     val upperLabel: String get() = label.uppercase()
