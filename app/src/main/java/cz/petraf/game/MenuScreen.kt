@@ -58,7 +58,7 @@ fun MenuScreen(
             Text(text = "🍎 🥕 🍩 🥐 🍗", fontSize = 30.sp)
             Spacer(Modifier.height(8.dp))
             Text(
-                text = "Petra F.",
+                text = "Fíbí",
                 fontSize = 58.sp,
                 fontWeight = FontWeight.Black,
                 color = AppColors.TextDark
