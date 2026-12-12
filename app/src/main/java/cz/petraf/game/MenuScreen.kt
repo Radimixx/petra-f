@@ -55,7 +55,7 @@ fun MenuScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Spacer(Modifier.height(16.dp))
-            Text(text = "🍎 🥕 🍩 🥐 🍗", fontSize = 30.sp)
+            Text(text = "🍎 🥕 🍫 🍝 🍗", fontSize = 30.sp)
             Spacer(Modifier.height(8.dp))
             Text(
                 text = "Fíbí",
